@@ -1,0 +1,242 @@
+:root {
+    --ambulance-color: #e74c3c;
+    --police-color: #3498db;
+    --fire-color: #f39c12;
+    --poison-color: #27ae60;
+}
+
+.emergency-page {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    padding: 2rem 0;
+}
+
+.emergency-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    padding-top: 2rem;
+}
+
+.back-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+    color: var(--primary-color);
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.emergency-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.emergency-header p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding-bottom: 4rem;
+}
+
+.emergency-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 24px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.emergency-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.emergency-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.card-content p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Coloring */
+.ambulance {
+    border-bottom: 8px solid var(--ambulance-color);
+}
+
+.ambulance .emergency-number {
+    color: var(--ambulance-color);
+}
+
+.ambulance:hover {
+    border-color: var(--ambulance-color);
+}
+
+.police {
+    border-bottom: 8px solid var(--police-color);
+}
+
+.police .emergency-number {
+    color: var(--police-color);
+}
+
+.police:hover {
+    border-color: var(--police-color);
+}
+
+.fire {
+    border-bottom: 8px solid var(--fire-color);
+}
+
+.fire .emergency-number {
+    color: var(--fire-color);
+}
+
+.fire:hover {
+    border-color: var(--fire-color);
+}
+
+.poison {
+    border-bottom: 8px solid var(--poison-color);
+}
+
+.poison .emergency-number {
+    color: var(--poison-color);
+}
+
+.poison:hover {
+    border-color: var(--poison-color);
+}
+
+@media (max-width: 640px) {
+    .emergency-header h1 {
+        font-size: 2rem;
+    }
+
+    .emergency-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .emergency-card {
+        padding: 2rem;
+    }
+
+    .emergency-number {
+        font-size: 2.5rem;
+    }
+}
+
+/* Hospital Locator Styles */
+.hospital-locator-section {
+    margin-top: 3rem;
+    padding: 2.5rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.locator-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.locator-header p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.btn-locate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #1E88E5;
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+}
+
+.btn-locate:hover {
+    background: #1565C0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+}
+
+.map-container {
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    min-height: 100px;
+}
+
+.map-loader {
+    font-size: 1.125rem;
+    color: #1E88E5;
+    font-weight: 500;
+    padding: 2rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Blog - Nexus Care</title>
+    <link rel="stylesheet" href="src/styles/global.css">
+    <link rel="stylesheet" href="src/styles/navigation.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (!localStorage.getItem('nexus_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .blog-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+
+<body class="with-sidebar bg-slate-50">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main id="mainContent" style="margin-left: 260px; transition: margin-left 0.5s cubic-bezier(0.4,0,0.2,1); min-height: 100vh;">
+        <!-- Hero Blog Section -->
+        <section class="relative bg-gray-900 min-h-[500px] flex items-center overflow-hidden py-20">
+            <img src="https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                class="absolute inset-0 w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/40 to-transparent"></div>
+
+            <div class="container mx-auto px-10 relative z-10">
+                <span class="px-4 py-1.5 bg-blue-600 text-white text-xs font-black uppercase tracking-widest rounded-full mb-6 inline-block">Featured Article</span>
+                <h1 class="text-5xl md:text-6xl font-black text-white max-w-3xl leading-tight mb-6">
+                    Understanding the Future of AI in Modern Healthcare
+                </h1>
+                <p class="text-xl text-gray-300 max-w-2xl mb-8 leading-relaxed">
+                    Explore how artificial intelligence is transforming patient diagnostics and personalized treatment
+                    plans in 2024 and beyond.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full border-2 border-white/20"></div>
+                    <div>
+                        <p class="text-white font-bold">Dr. James Wilson</p>
+                        <p class="text-gray-400 text-sm">Medical Director, Nexus Care</p>
+                    </div>
+                </div>
+                <button onclick="window.location.href='article.html?id=8'" class="mt-8 px-8 py-4 bg-white text-gray-900 font-black rounded-full hover:bg-gray-100 transition inline-flex items-center gap-3">
+                    Read Story
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Blog Content Grid -->
+        <section class="py-20 px-10">
+            <!-- Health Tip of the Day -->
+            <div class="mb-16 bg-blue-50 border border-blue-100 rounded-3xl p-8 flex items-start gap-6 shadow-sm">
+                <div class="bg-blue-600 text-white p-4 rounded-2xl flex-shrink-0">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-blue-900 mb-2">💡 Health Tip of the Day</h3>
+                    <p id="healthTipText" class="text-blue-800 text-lg leading-relaxed">"Small consistent habits can support long-term wellbeing."</p>
+                </div>
+            </div>
+
+            <!-- Header with Search and Filters -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
+                <div class="flex-1">
+                    <h2 class="text-4xl font-black text-gray-900 mb-4">Latest Insights</h2>
+                    <p class="text-gray-500 font-medium text-lg mb-6">Stay updated with the latest in medical science and wellness.</p>
+                    
+                    <!-- Search Bar -->
+                    <div class="relative max-w-md">
+                        <svg class="absolute left-4 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="blogSearch" placeholder="Search articles..." class="w-full pl-12 pr-4 py-3 bg-white border border-slate-200 rounded-full text-sm font-medium text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition shadow-sm">
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2" id="categoryFilters">
+                    <button class="px-6 py-2 bg-blue-600 border border-blue-600 rounded-full text-sm font-bold text-white transition">All Posts</button>
+                    <button class="px-6 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-gray-600 hover:bg-slate-50 transition">Wellness</button>
+                    <button class="px-6 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-gray-600 hover:bg-slate-50 transition">Nutrition</button>
+                    <button class="px-6 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-gray-600 hover:bg-slate-50 transition">Fitness</button>
+                    <button class="px-6 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-gray-600 hover:bg-slate-50 transition">Digital Health</button>
+                </div>
+            </div>
+
+            <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Blog cards loaded here -->
+            </div>
+            
+            <!-- Popular Health Guides -->
+            <div class="mt-20">
+                <h2 class="text-3xl font-black text-gray-900 mb-8 border-b border-gray-200 pb-4">Popular Health Guides</h2>
+                <div id="popularGuidesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Explore By Topic -->
+            <div class="mt-20">
+                <h2 class="text-3xl font-black text-gray-900 mb-8 text-center">Explore by Topic</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-lg font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition flex items-center gap-3">🥗 Nutrition</button>
+                    <button class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-lg font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition flex items-center gap-3">💤 Sleep</button>
+                    <button class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-lg font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition flex items-center gap-3">🏃 Fitness</button>
+                    <button class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-lg font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition flex items-center gap-3">🧘 Wellness</button>
+                    <button class="px-8 py-4 bg-white border border-slate-200 rounded-2xl text-lg font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:shadow-md transition flex items-center gap-3">💻 Digital Health</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="px-10 pb-20">
+            <div class="bg-blue-600 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full -ml-32 -mb-32"></div>
+
+                <h2 class="text-3xl md:text-5xl font-black text-white mb-6 relative z-10">Subscribe to Health Pulse</h2>
+                <p class="text-blue-100 text-lg mb-10 max-w-2xl mx-auto relative z-10">Get weekly health tips, medical
+                    breakthroughs, and exclusive wellness guides delivered to your inbox.</p>
+
+                <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4 relative z-10">
+                    <input type="email" placeholder="Your email address"
+                        class="flex-1 px-6 py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-blue-200 outline-none focus:bg-white/20 transition">
+                    <button
+                        class="px-8 py-4 bg-white text-blue-600 font-black rounded-2xl hover:bg-blue-50 transition">Join
+                        Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/navigation.js"></script>
+    <script src="src/js/blog-data.js"></script>
+    <script src="src/js/blog.js"></script>
+</body>
+
+</html>

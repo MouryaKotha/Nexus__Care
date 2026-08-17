@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sarah Johnson - Nexus Care</title>
+    <link rel="stylesheet" href="/src/styles/global.css">
+    <link rel="stylesheet" href="/src/styles/doctor-profile .css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #0066cc;
+            --primary-light: #0088ff;
+            --secondary-color: #f0f4f8;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --gray-50: #f9fafb;
+            --gray-200: #e5e7eb;
+            --gray-400: #9ca3af;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-base: 4px;
+            --radius-lg: 8px;
+            --radius-2xl: 16px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-12: 48px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --line-height-relaxed: 1.625;
+            --transition-fast: 0.15s;
+            --transition-base: 0.3s;
+        }
+
+
+
+        /* Doctor Profile Styles */
+        .doctor-profile-main {
+            min-height: calc(100vh - 80px);
+            background: var(--gray-50);
+            padding: var(--space-8) 0;
+        }
+
+        .back-nav {
+            margin-bottom: var(--space-8);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+
+        .back-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .doctor-header {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-base);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+
+        .doctor-header-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+            align-items: center;
+            text-align: center;
+        }
+
+        .doctor-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .doctor-basic-info h1 {
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .doctor-title {
+            color: var(--primary-color);
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .doctor-meta {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            align-items: center;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--gray-600);
+        }
+
+        .meta-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-400);
+        }
+
+        .doctor-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            width: 20px;
+            height: 20px;
+            color: var(--warning-color);
+        }
+
+        .rating-info {
+            color: var(--gray-600);
+            font-size: var(--font-size-sm);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Corrected grid order for mobile first */
+        .doctor-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-8);
+        }
+
+        .main-content {
+            order: 1;
+        }
+
+        .sidebar {
+            order: 2;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-base);
+            padding: var(--space-8);
+            margin-bottom: var(--space-6);
+        }
+
+        .section-title {
+            color: var(--gray-900);
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .section-content {
+            line-height: var(--line-height-relaxed);
+            color: var(--gray-700);
+        }
+
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+
+        .education-item {
+            padding: var(--space-4);
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .education-degree {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-1);
+        }
+
+        .education-institution {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: var(--space-1);
+        }
+
+        .education-year {
+            color: var(--gray-600);
+            font-size: var(--font-size-sm);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .specialty-item {
+            padding: var(--space-4);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            font-weight: 500;
+            transition: transform var(--transition-fast);
+        }
+
+        .specialty-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .awards-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .award-item {
+            display: flex;
+            align-items: start;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            background: var(--gray-50);
+        }
+
+        .award-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--warning-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .award-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .award-info {
+            flex: 1;
+        }
+
+        .award-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-1);
+        }
+
+        .award-description {
+            color: var(--gray-600);
+            font-size: var(--font-size-sm);
+            line-height: var(--line-height-relaxed);
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-base);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .sidebar-card h3 {
+            color: var(--gray-900);
+            margin-bottom: var(--space-3);
+        }
+
+        .sidebar-card p {
+            color: var(--gray-600);
+            margin-bottom: var(--space-4);
+            font-size: var(--font-size-sm);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-2) 0;
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+            display: block;
+        }
+
+        .contact-value {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+
+        .office-hours {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .hours-day {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .hours-day:last-child {
+            border-bottom: none;
+        }
+
+        .day-name {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .day-hours {
+            color: var(--gray-600);
+            font-size: var(--font-size-sm);
+        }
+
+        .day-hours.closed {
+            color: var(--error-color);
+        }
+
+        .insurance-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .insurance-item {
+            padding: var(--space-2) var(--space-3);
+            background: var(--gray-50);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            color: var(--gray-700);
+        }
+
+        .language-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .language-tag {
+            background: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .certifications-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .certifications-section h4 {
+            margin-bottom: 16px;
+            color: var(--gray-800);
+        }
+
+        .certifications-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 8px;
+        }
+
+        .certifications-list li {
+            padding: 8px 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--gray-700);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .languages-spoken h4 {
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .notification-message {
+            flex-grow: 1;
+        }
+
+        .notification-error {
+            background: var(--error-color);
+        }
+
+        .notification-success {
+            background: var(--success-color);
+        }
+
+        .notification-warning {
+            background: var(--warning-color);
+        }
+
+        @media (min-width: 768px) {
+            .doctor-header-content {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+            }
+
+            .doctor-meta {
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                justify-content: flex-start;
+                margin-left: auto;
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .doctor-content {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .main-content {
+                order: 1;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .doctor-header-content {
+                gap: var(--space-8);
+            }
+
+            .specialties-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .doctor-content {
+                gap: var(--space-12);
+            }
+        }
+
+        .profile-section,
+        .sidebar-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="flex items-center gap-2">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12l2 2 4-4" />
+                        <path
+                            d="M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.746 3.746 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12z" />
+                    </svg>
+                    <span class="logo-text">Nexus Care</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="doctors.html" class="nav-link" data-i18n="nav_doctors">Find a Doctor</a></li>
+                <li><a href="appointment.html" class="nav-link" data-i18n="nav_appointment">Book Appointment</a></li>
+                <li><a href="onlinetelemedince.html" class="nav-link" data-i18n="nav_telemedicine">Online
+                        Telemedicine</a></li>
+                <li><a href="ai-mentor.html" class="nav-link" data-i18n="nav_ai_mentor">AI Mentor</a></li>
+                <li><a href="aisymtom.html" class="nav-link" data-i18n="nav_ai_symptoms">AI Symptoms</a></li>
+                <li><a href="meditranslate.html" class="nav-link" data-i18n="nav_meditranslate">MediTranslate</a></li>
+                <li><a href="reminder.html" class="nav-link" data-i18n="nav_reminder">Reminder</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="emergency.html" class="btn btn-outline" data-i18n="nav_emergency">Emergency</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <main class="doctor-profile-main">
+        <div class="container">
+            <div class="back-nav">
+                <button class="back-btn" onclick="history.back()" data-i18n="back_to_doctors">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6" />
+                    </svg>
+                    Back to Doctors
+                </button>
+            </div>
+
+            <div class="doctor-header" id="doctorHeader"></div>
+            <div class="doctor-content">
+                <div class="main-content">
+                    <section class="profile-section">
+                        <h2 class="section-title" data-i18n="profile_about">About</h2>
+                        <div class="section-content" id="doctorAbout"></div>
+                    </section>
+                    <section class="profile-section">
+                        <h2 class="section-title" data-i18n="profile_education">Education & Certifications</h2>
+                        <div class="section-content">
+                            <div class="education-list" id="doctorEducation"></div>
+                        </div>
+                    </section>
+                    <section class="profile-section">
+                        <h2 class="section-title" data-i18n="profile_specialties">Specialties & Services</h2>
+                        <div class="section-content">
+                            <div class="specialties-grid" id="doctorSpecialties"></div>
+                        </div>
+                    </section>
+                    <section class="profile-section">
+                        <h2 class="section-title" data-i18n="profile_awards">Awards & Recognition</h2>
+                        <div class="section-content">
+                            <div class="awards-list" id="doctorAwards"></div>
+                        </div>
+                    </section>
+                    <section class="profile-section">
+                        <h2 class="section-title">Patient Reviews</h2>
+                        <div class="section-content">
+                            <div id="reviewsContainer" class="space-y-6">
+                                <p class="text-gray-500 italic">Loading reviews...</p>
+                            </div>
+
+                            <div id="addReviewSection" class="mt-10 pt-10 border-t border-gray-100 hidden">
+                                <h3 class="text-xl font-bold mb-4">Leave a Review</h3>
+                                <form id="reviewForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-2">Rating</label>
+                                        <div class="flex gap-2" id="starRatingInput">
+                                            <button type="button" data-value="1"
+                                                class="star-btn text-gray-300 hover:text-yellow-400 transition">
+                                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                                    <polygon
+                                                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                                                </svg>
+                                            </button>
+                                            <button type="button" data-value="2"
+                                                class="star-btn text-gray-300 hover:text-yellow-400 transition">
+                                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                                    <polygon
+                                                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                                                </svg>
+                                            </button>
+                                            <button type="button" data-value="3"
+                                                class="star-btn text-gray-300 hover:text-yellow-400 transition">
+                                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                                    <polygon
+                                                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                                                </svg>
+                                            </button>
+                                            <button type="button" data-value="4"
+                                                class="star-btn text-gray-300 hover:text-yellow-400 transition">
+                                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                                    <polygon
+                                                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                                                </svg>
+                                            </button>
+                                            <button type="button" data-value="5"
+                                                class="star-btn text-gray-300 hover:text-yellow-400 transition">
+                                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                                                    <polygon
+                                                        points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <input type="hidden" id="ratingValue" name="rating" value="0" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-2">Comment</label>
+                                        <textarea id="reviewComment" required
+                                            class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition"
+                                            rows="4" placeholder="Share your experience..."></textarea>
+                                    </div>
+                                    <button type="submit"
+                                        class="px-8 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition">
+                                        Submit Review
+                                    </button>
+                                </form>
+                            </div>
+                            <div id="loginToReview"
+                                class="mt-10 text-center p-6 bg-blue-50 rounded-2xl border border-blue-100">
+                                <p class="text-blue-900 font-medium mb-4">Please log in to leave a review.</p>
+                                <a href="login.html"
+                                    class="inline-block px-6 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">Log
+                                    In</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <h3 data-i18n="profile_sidebar_title">Schedule Appointment</h3>
+                        <p data-i18n="profile_sidebar_subtitle">Book your consultation with this doctor</p>
+                        <button><a href="appointment.html" class="btn btn-primary" data-i18n="nav_appointment">Book
+                                Appointment</a></button>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3 data-i18n="profile_contact_info">Contact Information</h3>
+                        <div class="contact-info" id="doctorContact"></div>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3 data-i18n="profile_office_hours">Office Hours</h3>
+                        <div class="office-hours" id="doctorHours"></div>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3 data-i18n="apt_insurance">Insurance Accepted</h3>
+                        <div class="insurance-list" id="doctorInsurance"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/translations.js"></script>
+    <script src="src/js/doctor-profile.js"></script>
+    <script src="src/js/reviews.js"></script>
+</body>
+
+</html>

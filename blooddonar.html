@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation & Requests | Nexus Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="src/styles/global.css">
+    <link rel="stylesheet" href="src/styles/navigation.css">
+    <link rel="stylesheet" href="src/styles/blooddonar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 text-slate-800 with-sidebar">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- Navigation -->
+    <nav class="navbar glassmorphic">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="logo-icon bg-red-600 text-white p-2 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <span
+                        class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-rose-600">Nexus
+                        Care</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=DC2626&color=fff" alt="Profile"
+                        class="h-10 w-10 rounded-full border-2 border-red-500">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-container" id="mainContent">
+        <!-- Hero Section -->
+        <section
+            class="blood-hero text-center mb-12 py-16 px-4 bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl relative overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-red-500 rounded-full filter blur-[80px] opacity-60">
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-96 h-96 bg-rose-600 rounded-full filter blur-[100px] opacity-40">
+                </div>
+            </div>
+            <div class="relative z-10">
+                <span
+                    class="inline-block bg-red-500/20 text-red-300 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider mb-6 border border-red-500/30 uppercase">Lifeline
+                    Network</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight tracking-tight">Donate
+                    Blood.<br><span class="text-red-400">Save a Life.</span></h1>
+                <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">Connect directly with patients
+                    in critical need or register yourself as a volunteer donor. Every drop counts.</p>
+            </div>
+        </section>
+
+        <!-- Live Status Widgets -->
+        <section class="mb-12">
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Blood Bank Stock -->
+                <div class="glass-card p-6 border-t-4 border-red-500 hover:-translate-y-1 transition bg-white/60">
+                    <h4 class="font-bold text-lg mb-4 text-slate-800 flex items-center justify-between">
+                        <span>🩸 Blood Bank Stock</span>
+                        <span class="flex h-3 w-3 relative">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                    </h4>
+                    <div class="space-y-3" id="blood-stock-live">
+                        <!-- JS populated -->
+                    </div>
+                </div>
+
+                <!-- Active Requests Counter -->
+                <div
+                    class="glass-card p-6 border-t-4 border-orange-500 hover:-translate-y-1 transition bg-white/60 text-center flex flex-col justify-center">
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Critical Requests</h4>
+                    <p class="text-6xl font-black text-orange-500 my-2" id="critical-count">0</p>
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Patients Waiting</p>
+                </div>
+
+                <!-- Registered Donors -->
+                <div
+                    class="glass-card p-6 border-t-4 border-emerald-500 hover:-translate-y-1 transition bg-white/60 text-center flex flex-col justify-center">
+                    <h4 class="font-bold text-lg mb-2 text-slate-800">Volunteer Network</h4>
+                    <p class="text-6xl font-black text-emerald-500 my-2" id="donor-count">0</p>
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Active Donors</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Main System tabs -->
+        <div class="glass-card overflow-hidden bg-white/80">
+            <!-- Tabs Navigation -->
+            <div class="flex border-b border-slate-200">
+                <button
+                    class="blood-tab-btn active flex-1 py-4 font-bold text-sm sm:text-base text-slate-500 tracking-wide transition uppercase"
+                    data-target="tab-donor">Voluntary Donor</button>
+                <button
+                    class="blood-tab-btn flex-1 py-4 font-bold text-sm sm:text-base text-slate-500 tracking-wide transition uppercase"
+                    data-target="tab-request">Request Blood</button>
+                <button
+                    class="blood-tab-btn flex-1 py-4 font-bold text-sm sm:text-base text-slate-500 tracking-wide transition uppercase hidden md:block"
+                    data-target="tab-matches">Active Matches</button>
+            </div>
+
+            <div class="p-8">
+                <!-- ─── TAB 1: DONOR REGISTRATION ────────────────────────── -->
+                <div id="tab-donor" class="blood-tab-pane active fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-slate-900 mb-2">Register as a Donor</h2>
+                        <p class="text-slate-500">Become a part of our life-saving community.</p>
+                    </div>
+
+                    <form id="donor-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Basic Info -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Full Name</label>
+                                    <input type="text" id="donor-name" required
+                                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Age (18-60)</label>
+                                        <input type="number" id="donor-age" min="18" max="60" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Gender</label>
+                                        <select id="donor-gender" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                                            <option value="">Select...</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Blood Group</label>
+                                    <select id="donor-blood" required
+                                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none text-lg font-bold text-red-600 transition">
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Contact & Medical -->
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Phone</label>
+                                        <input type="tel" id="donor-phone" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">City/Area</label>
+                                        <input type="text" id="donor-city" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Last Donation
+                                        Date</label>
+                                    <input type="date" id="donor-last-date"
+                                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none transition">
+                                    <p id="eligibility-status" class="text-sm font-bold mt-2 hidden"></p>
+                                </div>
+                                <div class="pt-4 flex items-center gap-3">
+                                    <input type="checkbox" id="donor-consent" required
+                                        class="w-5 h-5 text-red-600 border-gray-300 rounded focus:ring-red-500 cursor-pointer">
+                                    <label for="donor-consent" class="text-sm text-slate-600 cursor-pointer">I confirm
+                                        that I am healthy and willing to donate blood voluntarily.</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit" id="donor-submit-btn"
+                                class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-red-700 transition shadow-lg shadow-red-600/30 flex items-center gap-2">
+                                Register as Donor 🩸
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ─── TAB 2: REQUEST BLOOD ───────────────────────────── -->
+                <div id="tab-request" class="blood-tab-pane hidden fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-slate-900 mb-2">Request Blood</h2>
+                        <p class="text-slate-500">Submit a request to find compatible donors broadcasted to the network.
+                        </p>
+                    </div>
+
+                    <form id="request-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Patient Details -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Patient Name</label>
+                                    <input type="text" id="req-name" required
+                                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Required
+                                            Group</label>
+                                        <select id="req-blood" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none text-lg font-bold text-red-600 transition">
+                                            <option value="">Select...</option>
+                                            <option value="A+">A+</option>
+                                            <option value="A-">A-</option>
+                                            <option value="B+">B+</option>
+                                            <option value="B-">B-</option>
+                                            <option value="O+">O+</option>
+                                            <option value="O-">O-</option>
+                                            <option value="AB+">AB+</option>
+                                            <option value="AB-">AB-</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Units Needed</label>
+                                        <input type="number" id="req-units" min="1" max="10" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Urgency Level</label>
+                                    <div class="flex gap-2">
+                                        <label class="flex-1 cursor-pointer">
+                                            <input type="radio" name="req-urgency" value="Normal" class="peer sr-only"
+                                                checked>
+                                            <div
+                                                class="text-center py-2 px-3 border border-slate-200 rounded-lg peer-checked:bg-emerald-50 peer-checked:border-emerald-500 peer-checked:text-emerald-700 font-semibold text-sm transition text-slate-500">
+                                                Normal</div>
+                                        </label>
+                                        <label class="flex-1 cursor-pointer">
+                                            <input type="radio" name="req-urgency" value="Urgent" class="peer sr-only">
+                                            <div
+                                                class="text-center py-2 px-3 border border-slate-200 rounded-lg peer-checked:bg-orange-50 peer-checked:border-orange-500 peer-checked:text-orange-700 font-semibold text-sm transition text-slate-500">
+                                                Urgent</div>
+                                        </label>
+                                        <label class="flex-1 cursor-pointer">
+                                            <input type="radio" name="req-urgency" value="Critical"
+                                                class="peer sr-only">
+                                            <div
+                                                class="text-center py-2 px-3 border border-slate-200 rounded-lg peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-700 font-semibold text-sm transition text-slate-500">
+                                                Critical</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Location & Contact -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Hospital Name &
+                                        Address</label>
+                                    <textarea id="req-hospital" rows="3" required
+                                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition resize-none"></textarea>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Contact Phone</label>
+                                        <input type="tel" id="req-phone" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Required By
+                                            Date</label>
+                                        <input type="date" id="req-date" required
+                                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit"
+                                class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
+                                Post Blood Request 📡
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ─── TAB 3: MATCHES & ACTIVE TRACKING ────────────────── -->
+                <div id="tab-matches" class="blood-tab-pane hidden fade-in">
+                    <div class="mb-8 flex justify-between items-end">
+                        <div class="md:hidden"></div> <!-- mobile spacing -->
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">Live Blood Network</h2>
+                            <p class="text-slate-500">Real-time matching requests & available donors in your area.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-sm font-black uppercase text-slate-400 tracking-widest mb-4">Active Requests
+                                (Looking for Donors)</h3>
+                            <div id="requests-list" class="space-y-4">
+                                <!-- Requests populated by JS -->
+                                <div
+                                    class="text-center py-8 text-slate-400 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                                    No active requests at the moment.</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-black uppercase text-slate-400 tracking-widest mb-4">Available
+                                Donors (Ready to Give)</h3>
+                            <div id="donors-list" class="space-y-4">
+                                <!-- Donors populated by JS -->
+                                <div
+                                    class="text-center py-8 text-slate-400 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                                    No active donors currently visible.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/navigation.js"></script>
+    <script src="src/js/blooddonar.js"></script>
+</body>
+
+</html>

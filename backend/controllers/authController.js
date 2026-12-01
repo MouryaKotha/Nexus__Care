@@ -28,7 +28,8 @@ export const registerUser = async (req, res) => {
             lastName,
             email,
             password: hashedPassword,
-            role: role || 'patient',
+            // Self-registration can only create patients or doctors; admins are never created from request input.
+            role: ['patient', 'doctor'].includes(role) ? role : 'patient',
             phoneNumber,
             gender,
             dateOfBirth,
@@ -120,15 +121,20 @@ export const getUserProfile = async (req, res) => {
     }
 };
 
+const requireSecret = (name) => {
+    if (!process.env[name]) throw new Error(`${name} must be set in the environment`);
+    return process.env[name];
+};
+
 // Generate JWT
 const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET || 'nexus_super_secret_key', {
+    return jwt.sign({ id }, requireSecret('JWT_SECRET'), {
         expiresIn: '30d', // Increased for hackathon to avoid random token expirations
     });
 };
 
 const generateRefreshToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_REFRESH_SECRET || 'nexus_refresh_secret', {
+    return jwt.sign({ id }, requireSecret('JWT_REFRESH_SECRET'), {
         expiresIn: '7d', // Long-lived refresh token
     });
 };
@@ -182,7 +188,7 @@ export const refreshToken = async (req, res) => {
     if (!token) return res.status(401).json({ message: 'No refresh token provided' });
 
     try {
-        const decoded = jwt.verify(token, process.env.JWT_REFRESH_SECRET || 'nexus_refresh_secret');
+        const decoded = jwt.verify(token, requireSecret('JWT_REFRESH_SECRET'));
         const user = await User.findById(decoded.id);
 
         if (!user || user.refreshToken !== token) {
